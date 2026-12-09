@@ -1,8 +1,8 @@
 # Pairwise contingency table analyses
 
-Pairwise Fisher's exact tests as post hoc tests for contingency table
-analyses, with effect sizes (Cramer's *V*) and *p*-value adjustment for
-multiple comparisons.
+Pairwise Pearson's chi-squared tests as post hoc tests for contingency
+table analyses, with effect sizes (Cramer's *V*) and *p*-value
+adjustment for multiple comparisons.
 
 ## Usage
 
@@ -74,8 +74,7 @@ pairwise_contingency_table(
 
 - ...:
 
-  Additional arguments passed to
-  [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html).
+  Currently ignored.
 
 ## Value
 
@@ -180,7 +179,7 @@ Below is a summary of:
 |  |  |  |
 |----|----|----|
 | Test | *p*-value adjustment? | Function used |
-| Fisher's exact test | Yes | [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html) |
+| Pearson's chi-squared test | Yes | `stats::chisq.test(correct = FALSE)` |
 
 **Effect size estimation**
 
@@ -188,6 +187,32 @@ Below is a summary of:
 |----|----|----|
 | Effect size | CI available? | Function used |
 | Cramer's *V* | Yes | [`effectsize::cramers_v()`](https://easystats.github.io/effectsize/reference/phi.html) |
+
+**Why not Fisher's exact test?**
+
+Each pairwise comparison is a 2 × *k* table, where *k* is the number of
+levels of `y`. For such tables,
+[`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html) uses
+a network algorithm whose memory needs grow quickly with the number of
+columns and the sample size. It can fail with a "FEXACT error" for
+tables of quite ordinary size (for example, some 2 × 8 tables with about
+30 observations per cell), and increasing its `workspace` does not
+reliably help. Its alternative, a simulated *p*-value, makes the results
+depend on the random seed and limits how small a *p*-value can be, which
+matters after adjusting for multiple comparisons.
+
+Pearson's chi-squared test has neither problem: it works for tables of
+any size and is deterministic. It is also the test used by
+[`contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/contingency_table.md)
+for the omnibus test of independence, and Cramer's *V* is derived from
+its statistic, so the post hoc tests, the omnibus test, and the effect
+sizes are consistent.
+
+The chi-squared test relies on a large-sample approximation. When some
+expected cell counts are small (below 5),
+[`stats::chisq.test()`](https://rdrr.io/r/stats/chisq.test.html) warns
+that the approximation may be incorrect, and its *p*-values should be
+interpreted with caution.
 
 ## Citation
 
@@ -198,29 +223,39 @@ Expressions with Statistical Details. Journal of Open Source Software,
 ## Examples
 
 ``` r
-# pairwise Fisher's exact tests with Holm adjustment
+# pairwise chi-squared tests with Holm adjustment
 pairwise_contingency_table(
-  data = mtcars,
-  x = cyl,
-  y = am,
+  data = as.data.frame(HairEyeColor),
+  x = Hair,
+  y = Eye,
+  counts = Freq,
   p.adjust.method = "holm"
 )
-#> # A tibble: 3 × 14
-#>   group1 group2 p.value p.value.adj estimate conf.level conf.low conf.high
-#>   <chr>  <chr>    <dbl>       <dbl>    <dbl>      <dbl>    <dbl>     <dbl>
-#> 1 4      6      0.332        0.560     0.180       0.95        0     0.743
-#> 2 4      8      0.00514      0.0154    0.568       0.95        0     0.983
-#> 3 6      8      0.280        0.560     0.229       0.95        0     0.728
+#> # A tibble: 6 × 14
+#>   group1 group2  p.value p.value.adj estimate conf.level conf.low conf.high
+#>   <chr>  <chr>     <dbl>       <dbl>    <dbl>      <dbl>    <dbl>     <dbl>
+#> 1 Black  Blond  2.68e-22    1.61e-21   0.655        0.95    0.518     0.779
+#> 2 Black  Brown  1.90e- 3    3.80e- 3   0.174        0.95    0         0.269
+#> 3 Black  Red    9.58e- 4    2.87e- 3   0.274        0.95    0         0.415
+#> 4 Brown  Blond  1.93e-18    9.66e-18   0.448        0.95    0.343     0.541
+#> 5 Brown  Red    1.51e- 1    1.51e- 1   0.0801       0.95    0         0.187
+#> 6 Red    Blond  1.36e-11    5.45e-11   0.507        0.95    0.349     0.641
 #>   effectsize        conf.method conf.distribution p.adjust.method
 #>   <chr>             <chr>       <chr>             <chr>          
 #> 1 Cramer's V (adj.) ncp         chisq             Holm           
 #> 2 Cramer's V (adj.) ncp         chisq             Holm           
 #> 3 Cramer's V (adj.) ncp         chisq             Holm           
-#>   test                expression
-#>   <chr>               <list>    
-#> 1 Fisher's exact test <language>
-#> 2 Fisher's exact test <language>
-#> 3 Fisher's exact test <language>
+#> 4 Cramer's V (adj.) ncp         chisq             Holm           
+#> 5 Cramer's V (adj.) ncp         chisq             Holm           
+#> 6 Cramer's V (adj.) ncp         chisq             Holm           
+#>   test                       expression
+#>   <chr>                      <list>    
+#> 1 Pearson's chi-squared test <language>
+#> 2 Pearson's chi-squared test <language>
+#> 3 Pearson's chi-squared test <language>
+#> 4 Pearson's chi-squared test <language>
+#> 5 Pearson's chi-squared test <language>
+#> 6 Pearson's chi-squared test <language>
 
 # with counts data and Bonferroni adjustment
 pairwise_contingency_table(
@@ -233,12 +268,12 @@ pairwise_contingency_table(
 #> # A tibble: 6 × 14
 #>   group1 group2  p.value p.value.adj estimate conf.level conf.low conf.high
 #>   <chr>  <chr>     <dbl>       <dbl>    <dbl>      <dbl>    <dbl>     <dbl>
-#> 1 1st    2nd    2.78e- 7    1.67e- 6    0.207       0.95   0.125     0.287 
-#> 2 1st    3rd    3.68e-30    2.21e-29    0.357       0.95   0.296     0.419 
-#> 3 1st    Crew   1.81e-34    1.09e-33    0.359       0.95   0.302     0.415 
-#> 4 2nd    3rd    8.19e- 7    4.91e- 6    0.157       0.95   0.0926    0.220 
-#> 5 2nd    Crew   2.77e- 8    1.66e- 7    0.164       0.95   0.105     0.222 
-#> 6 3rd    Crew   5.98e- 1    1   e+ 0    0           0.95   0         0.0581
+#> 1 1st    2nd    2.03e- 7    1.22e- 6    0.207       0.95   0.125     0.287 
+#> 2 1st    3rd    1.14e-30    6.85e-30    0.357       0.95   0.296     0.419 
+#> 3 1st    Crew   6.88e-36    4.13e-35    0.359       0.95   0.302     0.415 
+#> 4 2nd    3rd    4.64e- 7    2.78e- 6    0.157       0.95   0.0926    0.220 
+#> 5 2nd    Crew   1.25e- 8    7.48e- 8    0.164       0.95   0.105     0.222 
+#> 6 3rd    Crew   5.62e- 1    1   e+ 0    0           0.95   0         0.0581
 #>   effectsize        conf.method conf.distribution p.adjust.method
 #>   <chr>             <chr>       <chr>             <chr>          
 #> 1 Cramer's V (adj.) ncp         chisq             Bonferroni     
@@ -247,12 +282,12 @@ pairwise_contingency_table(
 #> 4 Cramer's V (adj.) ncp         chisq             Bonferroni     
 #> 5 Cramer's V (adj.) ncp         chisq             Bonferroni     
 #> 6 Cramer's V (adj.) ncp         chisq             Bonferroni     
-#>   test                expression
-#>   <chr>               <list>    
-#> 1 Fisher's exact test <language>
-#> 2 Fisher's exact test <language>
-#> 3 Fisher's exact test <language>
-#> 4 Fisher's exact test <language>
-#> 5 Fisher's exact test <language>
-#> 6 Fisher's exact test <language>
+#>   test                       expression
+#>   <chr>                      <list>    
+#> 1 Pearson's chi-squared test <language>
+#> 2 Pearson's chi-squared test <language>
+#> 3 Pearson's chi-squared test <language>
+#> 4 Pearson's chi-squared test <language>
+#> 5 Pearson's chi-squared test <language>
+#> 6 Pearson's chi-squared test <language>
 ```

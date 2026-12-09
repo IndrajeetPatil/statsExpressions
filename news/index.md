@@ -2,6 +2,16 @@
 
 ## statsExpressions 2.2.2.9000
 
+- [`pairwise_contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/pairwise_contingency_table.md)
+  now uses Pearson’s chi-squared tests instead of Fisher’s exact tests,
+  so its *p*-values differ from earlier versions. Fisher’s exact test
+  fails for many moderately large tables, while the chi-squared test
+  works for tables of any size and matches the omnibus test in
+  [`contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/contingency_table.md).
+  Arguments in `...` are now ignored; previously they were passed to
+  [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html).
+  See the function documentation for details.
+
 - [`contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/contingency_table.md)
   now computes the Bayes factor for the Bayesian goodness-of-fit test
   (`type = "bayes"` without `y`) exactly, instead of estimating it from

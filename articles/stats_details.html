@@ -249,9 +249,9 @@ subject with an <code>NA</code> are removed.</p></li>
 contingency tables, <code>type = "nonparametric"</code> and
 <code>type = "robust"</code> both use the same frequentist tests as
 <code>type = "parametric"</code>.</p>
-<p><code><a href="../reference/pairwise_contingency_table.html">pairwise_contingency_table()</a></code> provides pairwise Fisher’s
-exact tests with Cramer’s <em>V</em> effect sizes. It does not have a
-<code>type</code> argument.</p>
+<p><code><a href="../reference/pairwise_contingency_table.html">pairwise_contingency_table()</a></code> provides pairwise Pearson’s
+chi-squared tests with Cramer’s <em>V</em> effect sizes. It does not
+have a <code>type</code> argument.</p>
 </div>
 <div class="section level2">
 <h2 id="summary-of-tests-and-effect-sizes">Summary of tests and effect sizes<a class="anchor" aria-label="anchor" href="#summary-of-tests-and-effect-sizes"></a>
@@ -1125,6 +1125,11 @@ subjects.</p>
 </h3>
 <p><strong>Hypothesis testing</strong></p>
 <table class="table">
+<colgroup>
+<col width="30%">
+<col width="24%">
+<col width="45%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Test</th>
 <th align="left">
@@ -1132,9 +1137,9 @@ subjects.</p>
 <th align="left">Function used</th>
 </tr></thead>
 <tbody><tr class="odd">
-<td align="left">Fisher’s exact test</td>
+<td align="left">Pearson’s chi-squared test</td>
 <td align="left">Yes</td>
-<td align="left"><code><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">stats::fisher.test()</a></code></td>
+<td align="left"><code>stats::chisq.test(correct = FALSE)</code></td>
 </tr></tbody>
 </table>
 <p><strong>Effect size estimation</strong></p>
@@ -1151,6 +1156,27 @@ subjects.</p>
 <td align="left"><code><a href="https://easystats.github.io/effectsize/reference/phi.html" class="external-link">effectsize::cramers_v()</a></code></td>
 </tr></tbody>
 </table>
+<p><strong>Why not Fisher’s exact test?</strong></p>
+<p>Each pairwise comparison is a 2 × <em>k</em> table, where <em>k</em>
+is the number of levels of <code>y</code>. For such tables,
+<code><a href="https://rdrr.io/r/stats/fisher.test.html" class="external-link">stats::fisher.test()</a></code> uses a network algorithm whose memory
+needs grow quickly with the number of columns and the sample size. It
+can fail with a “FEXACT error” for tables of quite ordinary size (for
+example, some 2 × 8 tables with about 30 observations per cell), and
+increasing its <code>workspace</code> does not reliably help. Its
+alternative, a simulated <em>p</em>-value, makes the results depend on
+the random seed and limits how small a <em>p</em>-value can be, which
+matters after adjusting for multiple comparisons.</p>
+<p>Pearson’s chi-squared test has neither problem: it works for tables
+of any size and is deterministic. It is also the test used by
+<code><a href="../reference/contingency_table.html">contingency_table()</a></code> for the omnibus test of independence,
+and Cramer’s <em>V</em> is derived from its statistic, so the post hoc
+tests, the omnibus test, and the effect sizes are consistent.</p>
+<p>The chi-squared test relies on a large-sample approximation. When
+some expected cell counts are small (below 5),
+<code><a href="https://rdrr.io/r/stats/chisq.test.html" class="external-link">stats::chisq.test()</a></code> warns that the approximation may be
+incorrect, and its <em>p</em>-values should be interpreted with
+caution.</p>
 </div>
 <div class="section level3">
 <h3 id="meta_analysis">

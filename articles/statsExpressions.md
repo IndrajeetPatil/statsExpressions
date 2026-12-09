@@ -79,8 +79,8 @@ tables, `type = "nonparametric"` and `type = "robust"` both use the same
 frequentist tests as `type = "parametric"`.
 
 [`pairwise_contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/pairwise_contingency_table.md)
-provides pairwise Fisher’s exact tests with Cramer’s *V* effect sizes.
-It does not have a `type` argument.
+provides pairwise Pearson’s chi-squared tests with Cramer’s *V* effect
+sizes. It does not have a `type` argument.
 
 For the tests, effect sizes, and underlying functions used by each
 analysis, see [Test and effect size

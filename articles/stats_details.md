@@ -60,8 +60,8 @@ tables, `type = "nonparametric"` and `type = "robust"` both use the same
 frequentist tests as `type = "parametric"`.
 
 [`pairwise_contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/pairwise_contingency_table.md)
-provides pairwise Fisher’s exact tests with Cramer’s *V* effect sizes.
-It does not have a `type` argument.
+provides pairwise Pearson’s chi-squared tests with Cramer’s *V* effect
+sizes. It does not have a `type` argument.
 
 ## Summary of tests and effect sizes
 
@@ -296,13 +296,39 @@ Not supported.
 
 | Test | *p*-value adjustment? | Function used |
 |:---|:---|:---|
-| Fisher’s exact test | Yes | [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html) |
+| Pearson’s chi-squared test | Yes | `stats::chisq.test(correct = FALSE)` |
 
 **Effect size estimation**
 
 | Effect size | CI available? | Function used |
 |:---|:---|:---|
 | Cramer’s *V* | Yes | [`effectsize::cramers_v()`](https://easystats.github.io/effectsize/reference/phi.html) |
+
+**Why not Fisher’s exact test?**
+
+Each pairwise comparison is a 2 × *k* table, where *k* is the number of
+levels of `y`. For such tables,
+[`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html) uses
+a network algorithm whose memory needs grow quickly with the number of
+columns and the sample size. It can fail with a “FEXACT error” for
+tables of quite ordinary size (for example, some 2 × 8 tables with about
+30 observations per cell), and increasing its `workspace` does not
+reliably help. Its alternative, a simulated *p*-value, makes the results
+depend on the random seed and limits how small a *p*-value can be, which
+matters after adjusting for multiple comparisons.
+
+Pearson’s chi-squared test has neither problem: it works for tables of
+any size and is deterministic. It is also the test used by
+[`contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/contingency_table.md)
+for the omnibus test of independence, and Cramer’s *V* is derived from
+its statistic, so the post hoc tests, the omnibus test, and the effect
+sizes are consistent.
+
+The chi-squared test relies on a large-sample approximation. When some
+expected cell counts are small (below 5),
+[`stats::chisq.test()`](https://rdrr.io/r/stats/chisq.test.html) warns
+that the approximation may be incorrect, and its *p*-values should be
+interpreted with caution.
 
 ### `meta_analysis()`
 
