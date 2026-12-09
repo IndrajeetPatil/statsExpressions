@@ -1,5 +1,13 @@
 # statsExpressions 2.2.2.9000
 
+- `pairwise_contingency_table()` now uses Pearson's chi-squared tests instead
+  of Fisher's exact tests, so its *p*-values differ from earlier versions.
+  Fisher's exact test fails for many moderately large tables, while the
+  chi-squared test works for tables of any size and matches the omnibus test
+  in `contingency_table()`. Arguments in `...` are now ignored; previously they
+  were passed to `stats::fisher.test()`. See the function documentation for
+  details.
+
 - `contingency_table()` now computes the Bayes factor for the Bayesian
   goodness-of-fit test (`type = "bayes"` without `y`) exactly, instead of
   estimating it from random draws. Results no longer depend on the random

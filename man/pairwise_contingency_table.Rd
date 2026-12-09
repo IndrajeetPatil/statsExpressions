@@ -51,7 +51,7 @@ Controls the type of CI returned: \code{"two.sided"} (default, two-sided CI),
 (e.g., \code{"g"}, \code{"l"}, \code{"two"}...). See section \emph{One-Sided CIs} in
 the \href{https://easystats.github.io/effectsize/}{effectsize_CIs vignette}.}
 
-\item{...}{Additional arguments passed to \code{\link[stats:fisher.test]{stats::fisher.test()}}.}
+\item{...}{Currently ignored.}
 }
 \value{
 The returned object is a tibble data frame with the additional class
@@ -121,7 +121,7 @@ column), see the \href{https://www.indrapatil.com/statsExpressions/articles/web_
 article. For more examples, see the \href{https://www.indrapatil.com/statsExpressions/articles/web_only/dataframe_outputs.html}{Data frame outputs} article.
 }
 \description{
-Pairwise Fisher's exact tests as post hoc tests for contingency table
+Pairwise Pearson's chi-squared tests as post hoc tests for contingency table
 analyses, with effect sizes (Cramer's \emph{V}) and \emph{p}-value adjustment for
 multiple comparisons.
 }
@@ -137,7 +137,7 @@ Below is a summary of:
 
 \strong{Hypothesis testing}\tabular{lll}{
    Test \tab \emph{p}-value adjustment? \tab Function used \cr
-   Fisher's exact test \tab Yes \tab \code{stats::fisher.test()} \cr
+   Pearson's chi-squared test \tab Yes \tab \code{stats::chisq.test(correct = FALSE)} \cr
 }
 
 
@@ -145,6 +145,28 @@ Below is a summary of:
    Effect size \tab CI available? \tab Function used \cr
    Cramer's \emph{V} \tab Yes \tab \code{effectsize::cramers_v()} \cr
 }
+
+
+\strong{Why not Fisher's exact test?}
+
+Each pairwise comparison is a 2 × \emph{k} table, where \emph{k} is the number of levels
+of \code{y}. For such tables, \code{stats::fisher.test()} uses a network algorithm whose
+memory needs grow quickly with the number of columns and the sample size. It
+can fail with a "FEXACT error" for tables of quite ordinary size (for example,
+some 2 × 8 tables with about 30 observations per cell), and increasing its
+\code{workspace} does not reliably help. Its alternative, a simulated \emph{p}-value, makes the results depend
+on the random seed and limits how small a \emph{p}-value can be, which matters after
+adjusting for multiple comparisons.
+
+Pearson's chi-squared test has neither problem: it works for tables of any size
+and is deterministic. It is also the test used by \code{contingency_table()} for the
+omnibus test of independence, and Cramer's \emph{V} is derived from its statistic,
+so the post hoc tests, the omnibus test, and the effect sizes are consistent.
+
+The chi-squared test relies on a large-sample approximation. When some
+expected cell counts are small (below 5), \code{stats::chisq.test()} warns that the
+approximation may be incorrect, and its \emph{p}-values should be interpreted with
+caution.
 }
 
 \section{Citation}{
@@ -153,11 +175,12 @@ Patil, I., (2021). statsExpressions: R Package for Tidy Dataframes and Expressio
 
 \examples{
 \dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true")) withAutoprint(\{ # examplesIf}
-# pairwise Fisher's exact tests with Holm adjustment
+# pairwise chi-squared tests with Holm adjustment
 pairwise_contingency_table(
-  data = mtcars,
-  x = cyl,
-  y = am,
+  data = as.data.frame(HairEyeColor),
+  x = Hair,
+  y = Eye,
+  counts = Freq,
   p.adjust.method = "holm"
 )
 

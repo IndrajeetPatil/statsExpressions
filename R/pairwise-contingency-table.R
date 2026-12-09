@@ -2,13 +2,13 @@
 #'
 #' @description
 #'
-#' Pairwise Fisher's exact tests as post hoc tests for contingency table
+#' Pairwise Pearson's chi-squared tests as post hoc tests for contingency table
 #' analyses, with effect sizes (Cramer's *V*) and *p*-value adjustment for
 #' multiple comparisons.
 #'
 #' @inheritParams contingency_table
 #' @inheritParams pairwise_comparisons
-#' @param ... Additional arguments passed to [`stats::fisher.test()`].
+#' @param ... Currently ignored.
 #'
 #' @section Pairwise contingency table tests:
 #'
@@ -26,11 +26,12 @@
 #' @autoglobal
 #'
 #' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true")
-#' # pairwise Fisher's exact tests with Holm adjustment
+#' # pairwise chi-squared tests with Holm adjustment
 #' pairwise_contingency_table(
-#'   data = mtcars,
-#'   x = cyl,
-#'   y = am,
+#'   data = as.data.frame(HairEyeColor),
+#'   x = Hair,
+#'   y = Eye,
+#'   counts = Freq,
 #'   p.adjust.method = "holm"
 #' )
 #'
@@ -73,7 +74,8 @@ pairwise_contingency_table <- function(
   df_pair <- map_vec(pair_list, function(pair) {
     xtab <- table(droplevels(filter(data, {{ x }} %in% .env$pair)))
 
-    fisher_result <- stats::fisher.test(xtab, alternative = alternative, ...)
+    # no continuity correction, as in the omnibus test in `contingency_table()`
+    chisq_result <- stats::chisq.test(xtab, correct = FALSE)
     es_result <- effectsize::cramers_v(
       xtab,
       ci = conf.level,
@@ -84,7 +86,7 @@ pairwise_contingency_table <- function(
       tibble(
         group1 = pair[[1L]],
         group2 = pair[[2L]],
-        p.value = fisher_result$p.value
+        p.value = chisq_result$p.value
       ),
       tidy_model_effectsize(es_result)
     )
@@ -94,7 +96,11 @@ pairwise_contingency_table <- function(
 
   df_pair |>
     arrange(group1, group2) |>
-    .pairwise_p_adjust_expr(p.adjust.method, digits, "Fisher's exact test") |>
+    .pairwise_p_adjust_expr(
+      p.adjust.method,
+      digits,
+      "Pearson's chi-squared test"
+    ) |>
     relocate(p.value.adj, .after = p.value) |>
     .glue_to_expression()
 }
