@@ -278,3 +278,18 @@
       2 Pearson's chi-squared test
       3 Pearson's chi-squared test
 
+---
+
+    Code
+      res[["expression"]]
+    Output
+      [[1]]
+      list(italic(p)["Holm" - adj.] == "0.65")
+      
+      [[2]]
+      list(italic(p)["Holm" - adj.] == "0.63")
+      
+      [[3]]
+      list(italic(p)["Holm" - adj.] == "0.80")
+      
+

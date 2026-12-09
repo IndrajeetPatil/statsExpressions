@@ -106,6 +106,7 @@ test_that("pairwise_contingency_table() works for tables too large for Fisher's 
   res <- pairwise_contingency_table(df, x, y, counts = n)
 
   expect_snapshot(select(res, -expression))
+  expect_snapshot(res[["expression"]])
 })
 
 test_that("pairwise_contingency_table() warns when expected counts are small", {
