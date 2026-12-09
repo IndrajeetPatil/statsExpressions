@@ -1,9 +1,12 @@
 # statsExpressions 2.2.2.9000
 
-- `pairwise_contingency_table()` no longer fails when a pairwise table is too
-  large for Fisher's exact test. Its *p*-value is then computed by Monte Carlo
-  simulation, the `test` column reads "Fisher's exact test (simulated
-  p-value)", and a message suggests setting a seed for reproducible results.
+- `pairwise_contingency_table()` now uses Pearson's chi-squared tests instead
+  of Fisher's exact tests, so its *p*-values differ from earlier versions.
+  Fisher's exact test fails for many moderately large tables, while the
+  chi-squared test works for tables of any size and matches the omnibus test
+  in `contingency_table()`. Arguments in `...` are now ignored; previously they
+  were passed to `stats::fisher.test()`. See the function documentation for
+  details.
 
 - `contingency_table()` now computes the Bayes factor for the Bayesian
   goodness-of-fit test (`type = "bayes"` without `y`) exactly, instead of

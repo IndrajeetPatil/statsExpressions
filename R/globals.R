@@ -36,7 +36,5 @@ utils::globalVariables(c(
   "r.squared",
   # <pairwise_comparisons>
   "term",
-  # <pairwise_contingency_table>
-  "test",
   NULL
 ))

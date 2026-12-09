@@ -3,7 +3,8 @@ patrick::with_parameters_test_that(
   "pairwise_contingency_table() works:",
   {
     # `exec()` inlines the column names, as if they were typed in the call
-    df <- rlang::exec(
+    # small expected counts trigger the chi-squared approximation warning
+    df <- suppressWarnings(rlang::exec(
       pairwise_contingency_table,
       data = data,
       x = x,
@@ -13,7 +14,7 @@ patrick::with_parameters_test_that(
       digits = digits,
       conf.level = conf.level,
       alternative = alternative
-    )
+    ))
 
     expect_snapshot(select(df, -expression))
     expect_snapshot(df[["expression"]])
@@ -39,16 +40,19 @@ patrick::with_parameters_test_that(
 )
 
 test_that("pairwise_contingency_table() adjusts p-values only when asked", {
+  hair_eye <- as.data.frame(HairEyeColor)
   df <- pairwise_contingency_table(
-    mtcars,
-    cyl,
-    am,
+    hair_eye,
+    Hair,
+    Eye,
+    counts = Freq,
     p.adjust.method = "bonferroni"
   )
   df_none <- pairwise_contingency_table(
-    mtcars,
-    cyl,
-    am,
+    hair_eye,
+    Hair,
+    Eye,
+    counts = Freq,
     p.adjust.method = "none"
   )
 
@@ -57,14 +61,20 @@ test_that("pairwise_contingency_table() adjusts p-values only when asked", {
 })
 
 test_that("pairwise_contingency_table works with `pair` as grouping name", {
-  expected <- pairwise_contingency_table(mtcars, cyl, am)
-  df <- pairwise_contingency_table(rename(mtcars, pair = cyl), pair, am)
+  hair_eye <- as.data.frame(HairEyeColor)
+  expected <- pairwise_contingency_table(hair_eye, Hair, Eye, counts = Freq)
+  df <- pairwise_contingency_table(
+    rename(hair_eye, pair = Hair),
+    pair,
+    Eye,
+    counts = Freq
+  )
 
   expect_identical(df[["expression"]], expected[["expression"]])
 })
 
-test_that("pairwise_contingency_table() simulates p-values for large tables", {
-  # every 2 x 8 sub-table with these counts exceeds the exact test's workspace
+test_that("pairwise_contingency_table() works for tables too large for Fisher's test", {
+  # `stats::fisher.test()` runs out of workspace for every 2 x 8 sub-table
   df <- expand.grid(x = c("a", "b", "c"), y = letters[1:8])
   df$n <- c(
     26L,
@@ -93,31 +103,14 @@ test_that("pairwise_contingency_table() simulates p-values for large tables", {
     35L
   )
 
-  expect_message(
-    pairwise_contingency_table(df, x, y, counts = n),
-    "p-value simulated instead"
-  )
+  res <- pairwise_contingency_table(df, x, y, counts = n)
 
-  set.seed(123)
-  res <- suppressMessages(pairwise_contingency_table(df, x, y, counts = n))
-
-  expect_identical(
-    unique(res$test),
-    "Fisher's exact test (simulated p-value)"
-  )
-  expect_true(all(res$p.value > 0 & res$p.value <= 1))
+  expect_snapshot(select(res, -expression))
 })
 
-test_that("pairwise_contingency_table() overrides a supplied simulation flag", {
-  set.seed(123)
-  df <- suppressMessages(
-    pairwise_contingency_table(
-      ggplot2::mpg,
-      drv,
-      class,
-      simulate.p.value = FALSE
-    )
-  )
+test_that("pairwise_contingency_table() warns when expected counts are small", {
+  # one warning per affected pair, so collect them all
+  msgs <- capture_warnings(pairwise_contingency_table(mtcars, cyl, am))
 
-  expect_true("Fisher's exact test (simulated p-value)" %in% df$test)
+  expect_match(msgs, "Chi-squared approximation may be incorrect", all = FALSE)
 })
