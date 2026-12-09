@@ -8,7 +8,10 @@
 #'
 #' @inheritParams contingency_table
 #' @inheritParams pairwise_comparisons
-#' @param ... Additional arguments passed to [`stats::fisher.test()`].
+#' @param ... Additional arguments passed to [`stats::fisher.test()`]. If a
+#'   table is too large for the exact test, its *p*-value is computed by Monte
+#'   Carlo simulation instead (`simulate.p.value = TRUE`), and the `test`
+#'   column says so; set a seed for reproducible results.
 #'
 #' @section Pairwise contingency table tests:
 #'
@@ -73,7 +76,7 @@ pairwise_contingency_table <- function(
   df_pair <- map_vec(pair_list, function(pair) {
     xtab <- table(droplevels(filter(data, {{ x }} %in% .env$pair)))
 
-    fisher_result <- stats::fisher.test(xtab, alternative = alternative, ...)
+    fisher_result <- .fisher_test(xtab, alternative = alternative, ...)
     es_result <- effectsize::cramers_v(
       xtab,
       ci = conf.level,
@@ -84,7 +87,8 @@ pairwise_contingency_table <- function(
       tibble(
         group1 = pair[[1L]],
         group2 = pair[[2L]],
-        p.value = fisher_result$p.value
+        p.value = fisher_result$p.value,
+        test = fisher_result$test
       ),
       tidy_model_effectsize(es_result)
     )
@@ -92,9 +96,47 @@ pairwise_contingency_table <- function(
 
   # p-value adjustment and expression -------------------------------------------
 
+  df_pair <- arrange(df_pair, group1, group2)
+
+  if (any(df_pair$test != "Fisher's exact test")) {
+    rlang::inform(c(
+      "Table too large for an exact Fisher's test; p-value simulated instead.",
+      i = "Set a seed with `set.seed()` for reproducible results."
+    ))
+  }
+
   df_pair |>
-    arrange(group1, group2) |>
-    .pairwise_p_adjust_expr(p.adjust.method, digits, "Fisher's exact test") |>
+    select(-test) |>
+    .pairwise_p_adjust_expr(p.adjust.method, digits, df_pair$test) |>
     relocate(p.value.adj, .after = p.value) |>
     .glue_to_expression()
+}
+
+
+# Fisher's exact test, falling back to a Monte Carlo p-value when the table is
+# too large for the exact network algorithm's workspace
+#' @noRd
+.fisher_test <- function(xtab, ...) {
+  tryCatch(
+    list(
+      p.value = stats::fisher.test(xtab, ...)$p.value,
+      test = "Fisher's exact test"
+    ),
+    error = function(e) {
+      # nocov start
+      # only workspace errors from the exact algorithm are expected here
+      if (!grepl("FEXACT error", conditionMessage(e), fixed = TRUE)) {
+        stop(e)
+      }
+      # nocov end
+      list(
+        p.value = stats::fisher.test(
+          xtab,
+          simulate.p.value = TRUE,
+          ...
+        )$p.value,
+        test = "Fisher's exact test (simulated p-value)"
+      )
+    }
+  )
 }

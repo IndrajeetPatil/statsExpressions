@@ -51,7 +51,10 @@ Controls the type of CI returned: \code{"two.sided"} (default, two-sided CI),
 (e.g., \code{"g"}, \code{"l"}, \code{"two"}...). See section \emph{One-Sided CIs} in
 the \href{https://easystats.github.io/effectsize/}{effectsize_CIs vignette}.}
 
-\item{...}{Additional arguments passed to \code{\link[stats:fisher.test]{stats::fisher.test()}}.}
+\item{...}{Additional arguments passed to \code{\link[stats:fisher.test]{stats::fisher.test()}}. If a
+table is too large for the exact test, its \emph{p}-value is computed by Monte
+Carlo simulation instead (\code{simulate.p.value = TRUE}), and the \code{test}
+column says so; set a seed for reproducible results.}
 }
 \value{
 The returned object is a tibble data frame with the additional class

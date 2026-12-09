@@ -1,5 +1,10 @@
 # statsExpressions 2.2.2.9000
 
+- `pairwise_contingency_table()` no longer fails when a pairwise table is too
+  large for Fisher's exact test. Its *p*-value is then computed by Monte Carlo
+  simulation, the `test` column reads "Fisher's exact test (simulated
+  p-value)", and a message suggests setting a seed for reproducible results.
+
 - `contingency_table()` now computes the Bayes factor for the Bayesian
   goodness-of-fit test (`type = "bayes"` without `y`) exactly, instead of
   estimating it from random draws. Results no longer depend on the random
