@@ -107,3 +107,17 @@ test_that("pairwise_contingency_table() simulates p-values for large tables", {
   )
   expect_true(all(res$p.value > 0 & res$p.value <= 1))
 })
+
+test_that("pairwise_contingency_table() overrides a supplied simulation flag", {
+  set.seed(123)
+  df <- suppressMessages(
+    pairwise_contingency_table(
+      ggplot2::mpg,
+      drv,
+      class,
+      simulate.p.value = FALSE
+    )
+  )
+
+  expect_true("Fisher's exact test (simulated p-value)" %in% df$test)
+})

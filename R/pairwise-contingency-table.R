@@ -28,7 +28,7 @@
 #'
 #' @autoglobal
 #'
-#' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true")
+#' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true") && rlang::is_installed("ggplot2")
 #' # pairwise Fisher's exact tests with Holm adjustment
 #' pairwise_contingency_table(
 #'   data = mtcars,
@@ -45,6 +45,10 @@
 #'   counts = Freq,
 #'   p.adjust.method = "bonferroni"
 #' )
+#'
+#' # tables too large for the exact test get a simulated p-value
+#' set.seed(123)
+#' pairwise_contingency_table(data = ggplot2::mpg, x = drv, y = class)
 #'
 #' @template citation
 #'
@@ -129,12 +133,10 @@ pairwise_contingency_table <- function(
         stop(e)
       }
       # nocov end
+      # replace any `simulate.p.value` the caller passed via `...`
+      fisher_args <- utils::modifyList(list(...), list(simulate.p.value = TRUE))
       list(
-        p.value = stats::fisher.test(
-          xtab,
-          simulate.p.value = TRUE,
-          ...
-        )$p.value,
+        p.value = exec(stats::fisher.test, xtab, !!!fisher_args)$p.value,
         test = "Fisher's exact test (simulated p-value)"
       )
     }

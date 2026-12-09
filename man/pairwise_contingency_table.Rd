@@ -155,7 +155,7 @@ Patil, I., (2021). statsExpressions: R Package for Tidy Dataframes and Expressio
 }
 
 \examples{
-\dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true")) withAutoprint(\{ # examplesIf}
+\dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true") && rlang::is_installed("ggplot2")) withAutoprint(\{ # examplesIf}
 # pairwise Fisher's exact tests with Holm adjustment
 pairwise_contingency_table(
   data = mtcars,
@@ -172,5 +172,9 @@ pairwise_contingency_table(
   counts = Freq,
   p.adjust.method = "bonferroni"
 )
+
+# tables too large for the exact test get a simulated p-value
+set.seed(123)
+pairwise_contingency_table(data = ggplot2::mpg, x = drv, y = class)
 \dontshow{\}) # examplesIf}
 }
