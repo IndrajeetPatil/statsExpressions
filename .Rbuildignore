@@ -17,6 +17,7 @@ README.html
 ^\.github$
 ^\.lintr$
 ^\.rumdl\.toml$
+^\.rumdl_cache$
 ^_typos\.toml$
 ^air\.toml$
 ^benchmarks$
