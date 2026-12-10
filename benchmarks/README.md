@@ -53,9 +53,10 @@ On a supported Linux machine with the CodSpeed CLI installed, use
 ## CI and comparisons
 
 - The `Benchmarks` caller uses the shared `r-benchmarks.yaml` workflow from
-  `IndrajeetPatil/workflows` at `@main`. The shared job uses Ubuntu 24.04, R 4.6.1, and one thread for BLAS
-  and OpenMP. Dependencies are resolved from the configured package repository;
-  they are not locked. The workflow records `sessionInfo()` for each run.
+  `IndrajeetPatil/workflows` at `@main`. The shared job uses Ubuntu 24.04,
+  R 4.6.1, and one thread for BLAS and OpenMP. Dependencies are resolved from
+  the configured package repository; they are not locked. The workflow records
+  `sessionInfo()` for each run.
 - The official CodSpeed action runs CPU simulation on ordinary GitHub runners
   and authenticates uploads using OIDC (`id-token: write`). Import this repository
   through the [CodSpeed GitHub App](https://codspeed.io/docs/integrations/providers/github)

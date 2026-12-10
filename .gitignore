@@ -12,6 +12,7 @@ Thumbs.db
 .Rproj.user
 .Ruserdata
 .claude
+.rumdl_cache
 /Meta/
 /doc/
 CRAN-SUBMISSION

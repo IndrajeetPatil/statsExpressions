@@ -16,7 +16,8 @@ README.html
 ^\.git$
 ^\.github$
 ^\.lintr$
-^\.pre-commit-config\.yaml$
+^\.rumdl\.toml$
+^\.rumdl_cache$
 ^_typos\.toml$
 ^air\.toml$
 ^benchmarks$
@@ -31,4 +32,5 @@ README.html
 ^man-roxygen$
 ^paper.*$
 ^pkgdown$
+^prek\.toml$
 ^robots\.txt$

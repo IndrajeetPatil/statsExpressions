@@ -82,11 +82,14 @@ then publish the GitHub Release from `main` only after CRAN acceptance.
    workflow must build and submit to CRAN while the GitHub Release job is
    skipped. Inspect the logs and verify that no tag or GitHub Release was
    created. Record the workflow run's head SHA as the exact submitted commit.
+
 3. If submission fails, fix it on the same release branch and retry only after
    the updated pull request checks are green.
+
 4. When submission succeeds, report the exact version and workflow run, remind
    the maintainer to confirm the CRAN email, and stop. Submission success and
    email confirmation are not CRAN acceptance.
+
 5. Never merge the pull request, create a tag, or create a GitHub Release until
    the user explicitly states that CRAN accepted the package.
 
