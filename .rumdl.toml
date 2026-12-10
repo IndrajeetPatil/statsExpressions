@@ -1,0 +1,14 @@
+[global]
+exclude = ["paper/**"]
+
+[per-file-ignores]
+"NEWS.md" = [
+  "MD004",
+  "MD005",
+  "MD007",
+  "MD013",
+  "MD025",
+  "MD034",
+  "MD049",
+]
+"cran-comments.md" = ["MD041"]
