@@ -13,8 +13,10 @@ instead of editing them by hand.
 
 1. Run `make update_deps`. It tidies `DESCRIPTION`, rewrites every constraint
    to the latest CRAN version, re-runs roxygen, and regenerates
-   `codemeta.json`. Use `make install_deps` instead when the goal is only to
-   install the dependencies already declared.
+   `codemeta.json`. Also check the latest release in `IndrajeetPatil/workflows`
+   and update every reusable workflow pin in `.github/workflows/` to its full
+   commit SHA (`# vX.Y.Z`). Use `make install_deps` instead when the goal is
+   only to install the dependencies already declared.
 2. Inspect the diff and confirm that every updated constraint is the latest
    suitable stable release. Read the upstream changelogs and documentation for
    upgraded packages.

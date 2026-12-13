@@ -12,7 +12,8 @@ coverage, documentation and extra checks, formatting, linting, prek hooks,
 pkgdown builds, SEO files, and CRAN submission.
 
 Nearly every job is a thin caller of a reusable workflow in
-`IndrajeetPatil/workflows` (`uses: IndrajeetPatil/workflows/.github/workflows/<name>.yaml@main`).
+`IndrajeetPatil/workflows`
+(`uses: IndrajeetPatil/workflows/.github/workflows/<name>.yaml@<commit-sha> # vX.Y.Z`).
 
 - Change the caller's `with:` inputs rather than copying a reusable workflow
   into this repository.
