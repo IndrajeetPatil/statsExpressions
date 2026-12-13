@@ -6,21 +6,15 @@ disable-model-invocation: true
 
 # Address code review comments
 
-Use the gh CLI to fetch the current pull request's thread-aware review state. For
-every unresolved comment, determine whether it has merit. Fix valid findings;
-for invalid or conflicting findings, reply with concrete repository evidence.
-Reply to every unresolved comment on my behalf, and resolve a thread only after
-the response and any required fix have been pushed and verified.
+Fetch the current pull request's thread-aware review state with `gh`. Evaluate
+each unresolved comment on its merit: fix valid findings (adding or updating
+tests for behavioural fixes), reply to every unresolved comment with concrete
+repository evidence when no change is needed, and resolve threads only after
+pushing and verifying the reply and any fix.
 
-Add or update tests for behavioral fixes. Follow `AGENTS.md` for generated
-files, versioning, `NEWS.md`, snapshots, coverage, and validation. When a
-comment concerns dependencies or the R version, follow the
-`update-dependencies` skill and search the entire repository for every
-declaration and generated surface that must stay aligned. When a comment
-concerns GitHub Actions, follow the `maintain-ci` skill.
-
-## Complete PR delivery
-
-Commit and push validated fixes to the pull request branch. Re-fetch review
-threads to prove they are resolved, and report the live pull request and check
-state without claiming that in-progress CI is green.
+Follow `AGENTS.md` for generated files, versioning, `NEWS.md`, snapshots,
+coverage, validation, and PR delivery. Follow `update-dependencies` when a
+comment affects dependencies or the R version (updating every aligned
+declaration and generated surface), and `maintain-ci` when it affects GitHub
+Actions. Report the live PR and check state without claiming in-progress CI is
+green.
