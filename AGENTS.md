@@ -40,6 +40,11 @@ make hooks
 make check
 ```
 
+Lists sit one entry per line. Tombi (`tombi.toml`) formats TOML and keeps an
+array expanded when its last item has a trailing comma; ryl (`.ryl.toml`)
+forbids YAML flow sequences and mappings such as `[main]` or `{ google: ... }`.
+`make hooks` runs both.
+
 ## Testing
 
 - Snapshot the output instead of hand-writing expected values, with the tidy

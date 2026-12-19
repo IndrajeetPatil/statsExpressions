@@ -18,6 +18,8 @@ README.html
 ^\.lintr$
 ^\.rumdl\.toml$
 ^\.rumdl_cache$
+^\.ryl\.toml$
+^\.ryl_cache$
 ^_typos\.toml$
 ^air\.toml$
 ^benchmarks$
@@ -34,3 +36,4 @@ README.html
 ^pkgdown$
 ^prek\.toml$
 ^robots\.txt$
+^tombi\.toml$

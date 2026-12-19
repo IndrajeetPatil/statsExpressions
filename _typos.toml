@@ -2,4 +2,8 @@
 ttest = "ttest"
 
 [files]
-extend-exclude = ["*.bib", "*.csl", "*.html"]
+extend-exclude = [
+  "*.bib",
+  "*.csl",
+  "*.html",
+]
