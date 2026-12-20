@@ -45,10 +45,10 @@ significant figures (see also \code{\link[=signif]{signif()}}).}
 \item{conf.level}{Scalar between \code{0} and \code{1} (default: \verb{95\%}
 confidence/credible intervals, \code{0.95}).}
 
-\item{alternative}{A character string specifying the alternative hypothesis;
-Controls the type of CI returned: \code{"two.sided"} (default, two-sided CI),
-\code{"greater"} or \code{"less"} (one-sided CI). Partial matching is allowed
-(e.g., \code{"g"}, \code{"l"}, \code{"two"}...). See section \emph{One-Sided CIs} in
+\item{alternative}{Controls the type of confidence interval. By default,
+the effect-size function chooses the interval direction. Use \code{"two.sided"}
+for a two-sided interval, or \code{"greater"} or \code{"less"} for a one-sided interval.
+Partial matching is allowed (e.g., \code{"g"}, \code{"l"}, \code{"two"}). See section \emph{One-Sided CIs} in
 the \href{https://easystats.github.io/effectsize/}{effectsize_CIs vignette}.}
 
 \item{...}{Currently ignored.}
