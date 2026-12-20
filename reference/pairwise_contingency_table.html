@@ -144,10 +144,10 @@ confidence/credible intervals, <code>0.95</code>).</p></dd>
 
 
 <dt id="arg-alternative">alternative<a class="anchor" aria-label="anchor" href="#arg-alternative"></a></dt>
-<dd><p>A character string specifying the alternative hypothesis;
-Controls the type of CI returned: <code>"two.sided"</code> (default, two-sided CI),
-<code>"greater"</code> or <code>"less"</code> (one-sided CI). Partial matching is allowed
-(e.g., <code>"g"</code>, <code>"l"</code>, <code>"two"</code>...). See section <em>One-Sided CIs</em> in
+<dd><p>Controls the type of confidence interval. By default,
+the effect-size function chooses the interval direction. Use <code>"two.sided"</code>
+for a two-sided interval, or <code>"greater"</code> or <code>"less"</code> for a one-sided interval.
+Partial matching is allowed (e.g., <code>"g"</code>, <code>"l"</code>, <code>"two"</code>). See section <em>One-Sided CIs</em> in
 the <a href="https://easystats.github.io/effectsize/" class="external-link">effectsize_CIs vignette</a>.</p></dd>
 
 

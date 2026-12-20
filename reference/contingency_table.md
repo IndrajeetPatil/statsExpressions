@@ -84,11 +84,12 @@ contingency_table(
 
 - alternative:
 
-  A character string specifying the alternative hypothesis; Controls the
-  type of CI returned: `"two.sided"` (default, two-sided CI),
-  `"greater"` or `"less"` (one-sided CI). Partial matching is allowed
-  (e.g., `"g"`, `"l"`, `"two"`...). See section *One-Sided CIs* in the
-  [effectsize_CIs vignette](https://easystats.github.io/effectsize/).
+  Controls the type of confidence interval. By default, the effect-size
+  function chooses the interval direction. Use `"two.sided"` for a
+  two-sided interval, or `"greater"` or `"less"` for a one-sided
+  interval. Partial matching is allowed (e.g., `"g"`, `"l"`, `"two"`).
+  See section *One-Sided CIs* in the [effectsize_CIs
+  vignette](https://easystats.github.io/effectsize/).
 
 - digits:
 
