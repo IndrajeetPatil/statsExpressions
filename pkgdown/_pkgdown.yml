@@ -22,7 +22,7 @@ template:
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "statsExpressions",
-        "description": "Utilities for producing dataframes with rich details for the most common types of statistical approaches and tests: parametric, nonparametric, robust, and Bayesian t-test, one-way ANOVA, correlation analyses, contingency table analyses, and meta-analyses.",
+        "description": "Utilities for producing dataframes with rich details for the most common types of statistical approaches and tests: parametric, nonparametric, robust, and Bayesian t-test, one-way ANOVA, correlation analyses, and contingency table analyses.",
         "url": "https://www.indrapatil.com/statsExpressions/",
         "codeRepository": "https://github.com/IndrajeetPatil/statsExpressions",
         "programmingLanguage": {
@@ -89,11 +89,6 @@ reference:
     desc: Dataframes and expressions for contingency table analysis and one-sample goodness of fit proportion test
     contents:
       - matches("contingency_")
-
-  - title: Meta-analysis
-    desc: Dataframes and expressions for random-effects meta-analysis
-    contents:
-      - matches("meta_")
 
   - title: Pairwise comparisons
     desc: Multiple pairwise comparison tests for one-way design

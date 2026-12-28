@@ -18,9 +18,8 @@ The `{statsExpressions}` package has two key aims:
   results) for plotting functions.
 
 It covers common statistical tests (*t*-tests, one-way ANOVA,
-correlation analyses, contingency table analyses, and meta-analyses)
-with parametric, nonparametric, robust, and Bayesian approaches,
-depending on the test.
+correlation analyses, and contingency table analyses) with parametric,
+nonparametric, robust, and Bayesian approaches, depending on the test.
 
 Statistical packages exhibit substantial diversity in terms of their
 syntax and expected input and output data type. For example, some
@@ -105,7 +104,6 @@ A BibTeX entry for LaTeX users is
 | `oneway_anova()` | one-way ANOVA | ✅ | ✅ | ✅ | ✅ |
 | `corr_test()` | correlation | ✅ | ✅ | ✅ | ✅ |
 | `contingency_table()` | one- or two-way contingency table | ✅ | ✅ | ❌ | ✅ |
-| `meta_analysis()` | random-effects meta-analysis | ✅ | ❌ | ✅ | ✅ |
 | `pairwise_comparisons()` | pairwise group comparisons | ✅ | ✅ | ✅ | ✅ |
 | `centrality_description()` | centrality and distribution | ✅ | ✅ | ✅ | ✅ |
 
@@ -433,32 +431,6 @@ contingency_table(mtcars, am, vs)$expression[[1]]
 #>     "0.34", widehat(italic("V"))["Cramer"] == "0.00", CI["95%"] ~ 
 #>     "[" * "0.00", "0.49" * "]", italic("n")["obs"] == "32")
 ```
-
-## Expressions for meta-analysis
-
-``` r
-set.seed(123)
-library(metaviz)
-
-# dataframe with results
-results_data <- meta_analysis(dplyr::rename(mozart, estimate = d, std.error = se))
-
-# meta-analysis forest plot with results random-effects meta-analysis
-suppressWarnings(viz_forest(
-  x = mozart[, c("d", "se")],
-  study_labels = mozart[, "study_name"],
-  xlab = "Cohen's d",
-  variant = "thick",
-  type = "cumulative"
-)) +
-  labs(
-    title = "Meta-analysis of Pietschnig, Voracek, and Formann (2010) on the Mozart effect",
-    subtitle = parse(text = results_data$expression)
-  ) +
-  theme(text = element_text(size = 12))
-```
-
-<img src="man/figures/README-metaanalysis-1.png" alt="Meta-analysis forest plot of the Mozart effect example, showing study estimates and the overall random-effects result." width="100%" />
 
 # Customizing details to your liking
 

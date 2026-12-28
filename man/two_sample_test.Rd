@@ -158,8 +158,7 @@ folds the adjusted value into \code{p.value} (and does not return a separate
 \strong{Common columns}
 \itemize{
 \item \code{n.obs}: sample size used for the analysis: observations for unpaired
-tests, complete subjects/pairs for paired two-sample tests and ANOVAs,
-or studies for meta-analysis
+tests or complete subjects/pairs for paired two-sample tests and ANOVAs
 \item \code{expression}: a list-column of pre-formatted
 \href{https://rdrr.io/r/grDevices/plotmath.html}{plotmath} expressions; each
 element is a \code{language} object (not a character string) containing the

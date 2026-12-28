@@ -5,7 +5,6 @@
 | `oneway_anova()` | one-way ANOVA | ✅ | ✅ | ✅ | ✅ |
 | `corr_test()` | correlation | ✅ | ✅ | ✅ | ✅ |
 | `contingency_table()` | one- or two-way contingency table | ✅ | ✅ | ❌ | ✅ |
-| `meta_analysis()` | random-effects meta-analysis | ✅ | ❌ | ✅ | ✅ |
 | `pairwise_comparisons()` | pairwise group comparisons | ✅ | ✅ | ✅ | ✅ |
 | `centrality_description()` | centrality and distribution | ✅ | ✅ | ✅ | ✅ |
 

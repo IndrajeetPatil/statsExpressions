@@ -9,11 +9,11 @@ individual R functions.
 
 ## Coverage policy
 
-Benchmark the main statistical API, rather than every public export. Exclude
-`meta_analysis()` and all other meta-analysis workloads. Helpers, tidying,
-expression formatting, and data conversion functions are not separate targets.
-Use deterministic, representative workloads with fixed datasets; keep names and
-repetition counts stable and update this catalogue when the main API changes.
+Benchmark the main statistical API, rather than every public export. Helpers,
+tidying, expression formatting, and data conversion functions are not separate
+targets. Use deterministic, representative workloads with fixed datasets; keep
+names and repetition counts stable and update this catalogue when the main API
+changes.
 
 | Target | Function |
 | --- | --- |

@@ -349,35 +349,6 @@ set.seed(123)
 contingency_table(mtcars, am, vs)$expression[[1]]
 ```
 
-## Expressions for meta-analysis
-
-```{r}
-#| label = "metaanalysis",
-#| fig.height = 14,
-#| fig.width = 12,
-#| fig.alt = "Meta-analysis forest plot of the Mozart effect example, showing study estimates and the overall random-effects result."
-
-set.seed(123)
-library(metaviz)
-
-# dataframe with results
-results_data <- meta_analysis(dplyr::rename(mozart, estimate = d, std.error = se))
-
-# meta-analysis forest plot with results random-effects meta-analysis
-suppressWarnings(viz_forest(
-  x = mozart[, c("d", "se")],
-  study_labels = mozart[, "study_name"],
-  xlab = "Cohen's d",
-  variant = "thick",
-  type = "cumulative"
-)) +
-  labs(
-    title = "Meta-analysis of Pietschnig, Voracek, and Formann (2010) on the Mozart effect",
-    subtitle = parse(text = results_data$expression)
-  ) +
-  theme(text = element_text(size = 12))
-```
-
 # Customizing details to your liking
 
 Sometimes you may not wish to include so many details in the subtitle. In that

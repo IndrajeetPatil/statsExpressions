@@ -22,4 +22,3 @@ jobs:
         any::ggridges
         any::ggbeeswarm
         any::PairedData
-        any::metaviz

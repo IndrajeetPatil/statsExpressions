@@ -51,14 +51,6 @@ source("../setup.R")
 #| file = "../../man/examples/examples-corr-test.R"
 ```
 
-## Random-effects meta-analysis output
-
-```{r}
-#| label = "meta",
-#| eval = rlang::is_installed(c("metafor", "metaplus", "metaBMA")),
-#| file = "../../man/examples/examples-meta-analysis.R"
-```
-
 ## Centrality description
 
 ```{r}

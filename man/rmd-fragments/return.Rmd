@@ -59,8 +59,7 @@ non-parametric, robust, or Bayesian). Any given call therefore returns *some*
 **Common columns**
 
   - `n.obs`: sample size used for the analysis: observations for unpaired
-    tests, complete subjects/pairs for paired two-sample tests and ANOVAs,
-    or studies for meta-analysis
+    tests or complete subjects/pairs for paired two-sample tests and ANOVAs
 
   - `expression`: a list-column of pre-formatted
     [plotmath](https://rdrr.io/r/grDevices/plotmath.html) expressions; each

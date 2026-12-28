@@ -47,9 +47,7 @@ see [Test and effect size details](https://www.indrapatil.com/statsExpressions/a
 
 `{statsExpressions}` internally relies on `{stats}` package for parametric and
 non-parametric [@base2021], `{WRS2}` package for robust [@Mair2020], and
-`{BayesFactor}` package for Bayesian statistics [@Morey2020]. The random-effects
-meta-analysis is carried out using `{metafor}` (parametric) [@Viechtbauer2010],
-`{metaplus}` (robust) [@Beath2016], and `{metaBMA}` (Bayesian) [@Heck2019] packages.
+`{BayesFactor}` package for Bayesian statistics [@Morey2020].
 Additionally, it relies on `easystats` packages [@Ben-Shachar2020;
 @Lüdecke2020parameters;
 @Lüdecke2020performance; @Lüdecke2019; @Makowski2019; @Makowski2020] to compute
