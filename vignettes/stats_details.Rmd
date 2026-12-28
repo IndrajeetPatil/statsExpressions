@@ -28,8 +28,7 @@ Abbreviations used: CI = Confidence Interval
 
 The one-sample, group-comparison, correlation, and centrality functions expect
 **long (tidy) data** — one row per observation. Contingency-table functions also
-accept a `counts` column for aggregated frequencies; `meta_analysis()` instead
-requires `estimate` and `std.error` columns, with one row per study.
+accept a `counts` column for aggregated frequencies.
 A few additional requirements are worth noting:
 
 - **Within-subjects (repeated measures) designs**: The data must contain exactly
@@ -101,11 +100,6 @@ between-subjects one-way ANOVA, run `?stats::oneway.test` in your R console.
 ### `pairwise_contingency_table()`
 
 ```{r child="../man/rmd-fragments/pairwise_contingency_table.Rmd"}
-```
-
-### `meta_analysis()`
-
-```{r child="../man/rmd-fragments/meta_analysis.Rmd"}
 ```
 
 ## Effect size interpretation

@@ -1,5 +1,16 @@
 # statsExpressions 2.2.2.9000
 
+## BREAKING CHANGES
+
+- `meta_analysis()` and the `{metafor}`, `{metaplus}`, and `{metaBMA}`
+  optional dependencies have been removed. Rigorous meta-analysis requires
+  dedicated modeling of heterogeneity, moderators, publication bias, and
+  study-level effect-size estimators that went beyond the scope of
+  `{statsExpressions}`. Users conducting meta-analyses should use dedicated
+  packages such as `{metafor}`, `{meta}`, or `{metaBMA}` directly.
+
+## MINOR CHANGES
+
 - `pairwise_contingency_table()` now uses Pearson's chi-squared tests instead
   of Fisher's exact tests, so its *p*-values differ from earlier versions.
   Fisher's exact test fails for many moderately large tables, while the

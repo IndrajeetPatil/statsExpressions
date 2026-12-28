@@ -80,7 +80,7 @@ ggplot(ToothGrowth, aes(supp, len)) +
 Most of the `expression` columns are produced by a single internal engine:
 `add_expression_col()`. It is the main path for the hypothesis-testing functions
 (`one_sample_test()`, `two_sample_test()`, `oneway_anova()`, `corr_test()`,
-`contingency_table()`, `meta_analysis()`). The one exception is the Bayesian
+`contingency_table()`). The one exception is the Bayesian
 one-way (goodness-of-fit) `contingency_table()` analysis, which builds its own
 minimal expression. Understanding it helps clarify why the
 output looks the way it does.
@@ -225,20 +225,6 @@ comparison**. Note that the adjusted *p*-value is folded directly into the
 | `p.value`, `p.value.adj`                | unadjusted and multiplicity-adjusted *p*-values  |
 | `effectsize`, `estimate`, `conf.*`      | Cramer's *V* effect size and its interval        |
 | `p.adjust.method`, `test`, `expression` | adjustment method, test, and plotmath expression |
-
-### `meta_analysis()`
-
-| Column                                               | Description                                           |
-| :--------------------------------------------------- | :---------------------------------------------------- |
-| `term`, `effectsize`                                 | the summary term and effect-size label                |
-| `estimate`, `std.error`                              | meta-analytic summary estimate and its standard error |
-| `conf.level`, `conf.low`, `conf.high`, `conf.method` | interval details                                      |
-| `statistic`, `p.value`, `weight`                     | test statistic, *p*-value, and summary weight (may be `NA`)           |
-| `n.obs`, `expression`                                | number of studies and the plotmath expression         |
-
-The Bayesian variant additionally returns MCMC diagnostics and Bayes-factor
-columns: `bf10`, `log_e_bf10`, `rhat`, `ess`, `component`, and the `prior.*`
-columns.
 
 ### `centrality_description()`
 
