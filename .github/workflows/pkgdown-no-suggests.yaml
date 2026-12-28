@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   pkgdown-no-suggests:
-    uses: IndrajeetPatil/workflows/.github/workflows/pkgdown-no-suggests.yaml@c455db1a924e0fd40e4d15cb351d0db5f41db484 # v3.1.2
+    uses: IndrajeetPatil/workflows/.github/workflows/pkgdown-no-suggests.yaml@a1e2a729cc8b8536b129a48233d2c4445de78f47 # v3.2.2
