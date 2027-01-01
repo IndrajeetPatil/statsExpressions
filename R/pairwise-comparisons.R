@@ -11,11 +11,7 @@
 #'   `"hommel"`, `"bonferroni"`, `"BH"`, `"BY"`, `"fdr"`, `"none"`.
 #' @param ... Additional arguments passed to the underlying pairwise test
 #'   function for the parametric and non-parametric tests (see the table
-#'   below). Ignored for robust tests. For Bayesian tests, they are passed to
-#'   the frequentist test (`stats::pairwise.t.test()` or
-#'   `PMCMRplus::gamesHowellTest()`) that is run first to enumerate the pairs,
-#'   so they do not change the Bayes factors, but unsupported arguments can
-#'   still cause an error.
+#'   below). Ignored for robust and Bayesian tests.
 #'
 #' @section Pairwise comparison tests:
 #'
@@ -74,13 +70,39 @@ pairwise_comparisons <- function(
     spread = FALSE
   )
 
+  # Bayesian --------------------------------
+
+  if (type == "bayes") {
+    df_pair <- .map_group_pairs(data, {{ x }}, function(data_pair) {
+      two_sample_test(
+        data = data_pair,
+        x = {{ x }},
+        y = {{ y }},
+        paired = paired,
+        bf.prior = bf.prior,
+        type = "bayes"
+      )
+    }) |>
+      mutate(
+        expression = glue(
+          "list(log[e]*(BF['01'])=='{format_value(-log(bf10), .env$digits)}')"
+        ),
+        test = "Student's t"
+      ) |>
+      arrange(group1, group2) |>
+      select(-method) |>
+      .glue_to_expression()
+
+    return(df_pair)
+  }
+
+  # frequentist ------------------------------
+
   # a few functions expect these as vectors
   x_vec <- pull(data, {{ x }})
   y_vec <- pull(data, {{ y }})
   g_vec <- pull(data, .rowid)
   .f.args <- list(paired = paired, p.adjust.method = "none", exact = exact, ...)
-
-  # frequentist tests (Bayesian ones reuse them to enumerate pairs) ----------
 
   if (type == "robust") {
     df_pair <- if (paired) {
@@ -128,49 +150,35 @@ pairwise_comparisons <- function(
       rename(group2 = group1, group1 = group2)
   }
 
-  # Bayesian --------------------------------
-
-  if (type == "bayes") {
-    df_tidy <- map2_vec(
-      .x = as.character(df_pair$group1),
-      .y = as.character(df_pair$group2),
-      .f = function(a, b) {
-        two_sample_test(
-          data = droplevels(filter(data, {{ x }} %in% c(.env$a, .env$b))),
-          x = {{ x }},
-          y = {{ y }},
-          paired = paired,
-          bf.prior = bf.prior,
-          type = "bayes"
-        )
-      }
-    ) |>
-      filter(term == "Difference") |>
-      mutate(
-        expression = glue(
-          "list(log[e]*(BF['01'])=='{format_value(-log(bf10), .env$digits)}')"
-        ),
-        test = "Student's t"
-      )
-
-    df_pair <- bind_cols(select(df_pair, group1, group2), df_tidy)
-  }
-
   # expression formatting ----------------------------------
 
-  df_pair <- df_pair |>
+  df_pair |>
     mutate(across(where(is.factor), as.character)) |>
     arrange(group1, group2) |>
-    select(group1, group2, everything())
-
-  if (type != "bayes") {
-    df_pair <- df_pair |>
-      .pairwise_p_adjust_expr(p.adjust.method, digits, test) |>
-      mutate(p.value = p.value.adj, p.value.adj = NULL)
-  }
-
-  select(df_pair, -matches("p.adjustment|^method$")) |>
+    select(group1, group2, everything()) |>
+    .pairwise_p_adjust_expr(p.adjust.method, digits, test) |>
+    mutate(p.value = p.value.adj, p.value.adj = NULL) |>
+    select(-matches("p.adjustment|^method$")) |>
     .glue_to_expression()
+}
+
+#' Apply `.f` to the data for each pair of levels of the factor `x`, and prepend
+#' the two levels to its one-row data frame
+#' @autoglobal
+#' @noRd
+.map_group_pairs <- function(data, x, .f) {
+  # reversing twice orders pairs by their later level, as the frequentist tests
+  # do; seeded Bayesian results depend on the order in which pairs are sampled
+  levels(pull(data, {{ x }})) |>
+    rev() |>
+    utils::combn(2L, simplify = FALSE) |>
+    rev() |>
+    map_vec(function(pair) {
+      bind_cols(
+        tibble(group1 = pair[[2L]], group2 = pair[[1L]]),
+        .f(droplevels(filter(data, {{ x }} %in% .env$pair)))
+      )
+    })
 }
 
 #' @noRd

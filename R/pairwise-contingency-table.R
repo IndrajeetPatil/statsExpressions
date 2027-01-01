@@ -68,11 +68,8 @@ pairwise_contingency_table <- function(
 
   # pairwise comparisons -------------------------------------------
 
-  x_levels <- levels(pull(data, {{ x }}))
-  pair_list <- utils::combn(x_levels, 2L, simplify = FALSE)
-
-  df_pair <- map_vec(pair_list, function(pair) {
-    xtab <- table(droplevels(filter(data, {{ x }} %in% .env$pair)))
+  df_pair <- .map_group_pairs(data, {{ x }}, function(data_pair) {
+    xtab <- table(data_pair)
 
     # no continuity correction, as in the omnibus test in `contingency_table()`
     chisq_result <- stats::chisq.test(xtab, correct = FALSE)
@@ -83,11 +80,7 @@ pairwise_contingency_table <- function(
     )
 
     bind_cols(
-      tibble(
-        group1 = pair[[1L]],
-        group2 = pair[[2L]],
-        p.value = chisq_result$p.value
-      ),
+      tibble(p.value = chisq_result$p.value),
       tidy_model_effectsize(es_result)
     )
   })

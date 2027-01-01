@@ -178,3 +178,23 @@ test_that("Bayesian comparisons work with `a` or `b` as grouping name", {
     expect_identical(df[["expression"]], expected[["expression"]])
   }
 })
+
+# additional arguments in Bayesian comparisons ------------------------------
+
+test_that("Bayesian comparisons ignore additional arguments", {
+  set.seed(123)
+  expected <- pairwise_comparisons(mtcars, cyl, wt, type = "bayes")
+
+  # `alternative` is validated by the frequentist tests
+  set.seed(123)
+  df <- pairwise_comparisons(
+    mtcars,
+    cyl,
+    wt,
+    type = "bayes",
+    var.equal = TRUE,
+    alternative = "unsupported"
+  )
+
+  expect_identical(df, expected)
+})

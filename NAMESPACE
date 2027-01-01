@@ -27,8 +27,5 @@ importFrom(insight,
   standardize_names
 )
 importFrom(parameters,model_parameters)
-importFrom(purrr,
-  map2_vec,
-  map_vec
-)
+importFrom(purrr,map_vec)
 importFrom(rstantools,bayes_R2)
