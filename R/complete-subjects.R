@@ -34,7 +34,7 @@
 complete_subjects <- function(data, x, y, subject.id = NULL) {
   data <- data |>
     .prepare_long_data({{ x }}, {{ y }}, {{ subject.id }}, paired = TRUE) |>
-    filter(!is.na({{ x }}), !is.na(.rowid)) |>
+    tidyr::drop_na({{ x }}, .rowid) |>
     mutate({{ x }} := droplevels({{ x }}))
 
   if (anyDuplicated(select(data, {{ x }}, .rowid)) > 0L) {
@@ -51,7 +51,7 @@ complete_subjects <- function(data, x, y, subject.id = NULL) {
   }
 
   data |>
-    filter(!is.na({{ y }})) |>
+    tidyr::drop_na({{ y }}) |>
     filter(n() == nlevels({{ x }}), .by = .rowid) |>
     relocate(.rowid) |>
     arrange(.rowid) |>

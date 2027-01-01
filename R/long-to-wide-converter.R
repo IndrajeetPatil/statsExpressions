@@ -94,8 +94,8 @@ long_to_wide_converter <- function(
 
 #' @title Select and sort long data, tagging rows with a `.rowid`
 #' @description Keeps only `x`, `y`, and `subject.id` (renamed to `.rowid`),
-#'   converts `x` to a factor with unused levels dropped, and sorts by `x`.
-#'   Missing values are left in place for the caller to handle. Without a
+#'   converts `x` to a factor, and sorts by `x`. Missing values and unused
+#'   levels are left in place for the caller to handle. Without a
 #'   `subject.id`, `.rowid` is the row number within each level of `x` for
 #'   paired designs (so subjects are matched by row order), and the overall
 #'   row number otherwise. Shared by [complete_subjects()] and
@@ -104,7 +104,7 @@ long_to_wide_converter <- function(
 .prepare_long_data <- function(data, x, y, subject.id, paired) {
   data <- data |>
     select({{ x }}, {{ y }}, .rowid = {{ subject.id }}) |>
-    mutate({{ x }} := droplevels(as.factor({{ x }}))) |>
+    mutate({{ x }} := as.factor({{ x }})) |>
     arrange({{ x }})
 
   if (".rowid" %in% names(data)) {
