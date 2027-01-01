@@ -54,16 +54,13 @@ centrality_description <- function(
   y <- ensym(y)
   x_name <- as_name(x)
   y_name <- as_name(y)
-  # temporary column names that cannot clash with existing columns
-  temp_names <- make.unique(c(names(data), ".group", ".response"))
-  group_name <- temp_names[[ncol(data) + 1L]]
-  response_name <- temp_names[[ncol(data) + 2L]]
 
-  select(data, !!group_name := {{ x }}, !!response_name := {{ y }}) |>
+  # temporary names, so that `x` and `y` can't clash with the summary columns
+  select(data, .group = {{ x }}, .response = {{ y }}) |>
     tidyr::drop_na() |>
     datawizard::describe_distribution(
-      select = response_name,
-      by = group_name,
+      select = ".response",
+      by = ".group",
       centrality = centrality,
       threshold = tr,
       verbose = FALSE,
@@ -71,7 +68,7 @@ centrality_description <- function(
     ) |>
     standardize_names(style = "broom") |>
     select(-all_of("variable")) |>
-    rename(!!x_name := all_of(group_name)) |>
+    rename(!!x_name := all_of(".group")) |>
     rename_with(\(name) gsub(".mean|.median|.trimmed|.map", "", name)) |>
     mutate(
       expression = glue(
