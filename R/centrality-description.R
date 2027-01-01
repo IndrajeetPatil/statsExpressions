@@ -74,6 +74,6 @@ centrality_description <- function(
       n.expression = paste0(.group, "\n(n = ", .prettyNum(n.obs), ")")
     ) |>
     arrange(.group) |>
-    select(!!x := .group, !!y := estimate, everything(), -variable) |>
+    select(!!x := .group, !!y := estimate, everything(), -all_of("variable")) |>
     .glue_to_expression()
 }

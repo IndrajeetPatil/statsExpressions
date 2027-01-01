@@ -38,7 +38,5 @@ utils::globalVariables(c(
   "r.squared",
   # <pairwise_comparisons>
   "term",
-  # <centrality_description>
-  "variable",
   NULL
 ))
