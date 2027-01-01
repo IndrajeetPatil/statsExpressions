@@ -2,6 +2,10 @@
 
 ## statsExpressions 2.2.2.9000
 
+- [`centrality_description()`](https://www.indrapatil.com/statsExpressions/reference/centrality_description.md)
+  no longer fails when the name of the grouping variable is `estimate`
+  or contains a centrality measure, such as `group_mean`.
+
 - [`pairwise_contingency_table()`](https://www.indrapatil.com/statsExpressions/reference/pairwise_contingency_table.md)
   now uses Pearson’s chi-squared tests instead of Fisher’s exact tests,
   so its *p*-values differ from earlier versions. Fisher’s exact test
