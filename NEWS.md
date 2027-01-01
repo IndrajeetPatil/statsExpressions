@@ -1,5 +1,9 @@
 # statsExpressions 2.2.2.9000
 
+- `centrality_description()` no longer fails when the name of the grouping
+  variable is `estimate` or contains a centrality measure, such as
+  `group_mean`.
+
 - `pairwise_contingency_table()` now uses Pearson's chi-squared tests instead
   of Fisher's exact tests, so its *p*-values differ from earlier versions.
   Fisher's exact test fails for many moderately large tables, while the

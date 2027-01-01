@@ -3,6 +3,8 @@
 utils::globalVariables(c(
   # <.untable_by_counts>
   ".counts",
+  # <centrality_description>
+  ".group",
   # <complete_subjects>
   # <long_to_wide_converter>
   # <oneway_anova>

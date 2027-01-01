@@ -63,8 +63,18 @@ test_that("centrality description works with reserved grouping names", {
   base_data <- data.frame(group = rep(c("a", "b"), each = 3L), value = 1:6)
   expected <- centrality_description(base_data, group, value)
 
-  # `centrality` and `digits` are also local variables of the function
-  for (group in c("n", "Mean", "SD", "IQR", "centrality", "digits")) {
+  # `centrality` and `digits` are also local variables of the function, and
+  # the suffix in `group_mean` is removed from the names of summary columns
+  for (group in c(
+    "n",
+    "Mean",
+    "SD",
+    "IQR",
+    "centrality",
+    "digits",
+    "estimate",
+    "group_mean"
+  )) {
     data <- rlang::set_names(base_data, c(group, "value"))
     result <- centrality_description(data, !!rlang::sym(group), value)
 
