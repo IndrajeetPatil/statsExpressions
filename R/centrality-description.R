@@ -52,10 +52,9 @@ centrality_description <- function(
 
   x <- ensym(x)
   y <- ensym(y)
-  x_name <- as_name(x)
-  y_name <- as_name(y)
 
-  # temporary names, so that `x` and `y` can't clash with the summary columns
+  # temporary names until the last step, so that `x` and `y` can't clash with the
+  # summary columns or be altered while those are renamed
   select(data, .group = {{ x }}, .response = {{ y }}) |>
     tidyr::drop_na() |>
     datawizard::describe_distribution(
@@ -67,16 +66,14 @@ centrality_description <- function(
       ci = conf.level
     ) |>
     standardize_names(style = "broom") |>
-    select(-all_of("variable")) |>
-    rename(!!x_name := all_of(".group")) |>
     rename_with(\(name) gsub(".mean|.median|.trimmed|.map", "", name)) |>
     mutate(
       expression = glue(
         "list(widehat(mu)[{.env$centrality}]=='{format_value(estimate, .env$digits)}')"
       ),
-      n.expression = paste0({{ x }}, "\n(n = ", .prettyNum(n.obs), ")")
+      n.expression = paste0(.group, "\n(n = ", .prettyNum(n.obs), ")")
     ) |>
-    arrange({{ x }}) |>
-    select({{ x }}, !!y_name := estimate, everything()) |>
+    arrange(.group) |>
+    select(!!x := .group, !!y := estimate, everything(), -variable) |>
     .glue_to_expression()
 }

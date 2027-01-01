@@ -3,6 +3,8 @@
 utils::globalVariables(c(
   # <.untable_by_counts>
   ".counts",
+  # <centrality_description>
+  ".group",
   # <complete_subjects>
   # <long_to_wide_converter>
   # <oneway_anova>
@@ -36,5 +38,7 @@ utils::globalVariables(c(
   "r.squared",
   # <pairwise_comparisons>
   "term",
+  # <centrality_description>
+  "variable",
   NULL
 ))
