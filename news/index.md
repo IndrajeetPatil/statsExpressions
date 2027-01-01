@@ -33,6 +33,13 @@
   `"f"`, `"z"`, or `"chi"`. Previously it returned malformed expressions
   for an unsupported `statistic`.
 
+- [`pairwise_comparisons()`](https://www.indrapatil.com/statsExpressions/reference/pairwise_comparisons.md)
+  with `type = "bayes"` now ignores additional arguments in `...`, as it
+  does for robust tests. Previously they were passed to an unrelated
+  frequentist test, where they could cause an error. For a given seed,
+  posterior estimates can differ slightly from earlier versions if group
+  levels are not in alphabetical order; Bayes factors are unchanged.
+
 ## statsExpressions 2.2.2
 
 CRAN release: 2026-11-14

@@ -194,11 +194,7 @@ computed. Relevant only when <code>type = "nonparametric"</code> (Default: <code
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments passed to the underlying pairwise test
 function for the parametric and non-parametric tests (see the table
-below). Ignored for robust tests. For Bayesian tests, they are passed to
-the frequentist test (<code><a href="https://rdrr.io/r/stats/pairwise.t.test.html" class="external-link">stats::pairwise.t.test()</a></code> or
-<code><a href="https://rdrr.io/pkg/PMCMRplus/man/gamesHowellTest.html" class="external-link">PMCMRplus::gamesHowellTest()</a></code>) that is run first to enumerate the pairs,
-so they do not change the Bayes factors, but unsupported arguments can
-still cause an error.</p></dd>
+below). Ignored for robust and Bayesian tests.</p></dd>
 
 </dl></div>
     <div class="section level2">
