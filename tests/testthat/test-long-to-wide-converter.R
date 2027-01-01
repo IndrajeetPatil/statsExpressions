@@ -9,10 +9,8 @@ test_that("long_to_wide_converter works - spread true", {
   dfs <- convert_example_data(spread = TRUE)
 
   expect_snapshot(purrr::walk(dfs, dplyr::glimpse))
-  skip_if(
-    getRversion() < "4.6.0",
-    "Skipping on R < 4.6.0: summary() changed NA label from 'NA\\'s' to 'NAs' in 4.6.0"
-  )
+  # summary() changed the NA label from "NA's" to "NAs" in R 4.6.0
+  skip_unless_r(">= 4.6.0")
   expect_snapshot(purrr::map(dfs, summary))
 })
 
