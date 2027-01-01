@@ -25,6 +25,7 @@ utils::globalVariables(c(
   # <pairwise_contingency_table>
   "group2",
   # <add_expression_col>
+  # <pairwise_comparisons>
   "method",
   # <add_expression_col>
   # <centrality_description>
@@ -36,7 +37,5 @@ utils::globalVariables(c(
   "p.value.adj",
   # <tidy_model_parameters>
   "r.squared",
-  # <pairwise_comparisons>
-  "term",
   NULL
 ))
